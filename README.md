@@ -1,0 +1,49 @@
+# Scam Guard
+
+Android app that notices when a "digital arrest" style scam is unfolding and brings the family in.
+It joins weak signs (long call with a stranger, scam message, missed family calls, screen-control app,
+payment app opened) into one explained risk level. Hindi and English.
+
+**No server.** All data stays on the phone and the app has no internet permission. Family alerts are normal SMS.
+
+## Modules
+
+| Folder | What it is |
+|---|---|
+| `core/` | Plain Kotlin: risk engine, message, link, UPI QR and app checks. Unit tested. |
+| `app/` | The Android app. |
+| `testkit/` | Separate app that posts **simulated** calls and messages. Only debug builds listen to it. |
+
+## Build and test
+
+    export JAVA_HOME=~/Android/jdk21
+    ./gradlew :core:test
+    ./gradlew :app:assembleDebug :testkit:assembleDebug
+
+`app-debug.apk` is for testing with the test kit. For a real phone use `./gradlew :app:assembleRelease`.
+The release build is signed with the local debug key, so it is not suitable for publishing.
+
+## Risk levels
+
+| Level | Rule |
+|---|---|
+| Watch | score 15 or more. One signal alone never goes above this. |
+| Danger | two or more signals and score 45 or more. Family SMS. |
+| Emergency | two or more signals, a payment app opened, and score 55 or more. Stop screen and SMS. |
+
+Points and time limits are in `RiskEngine.kt`. They are hand-chosen starting values, not learned from real cases.
+
+## Limits
+
+- It cannot hear calls or block a payment. The person can continue after the wait.
+- WhatsApp, Telegram and phone-dialer notification formats differ by version, phone brand and language.
+- **Android 15+ hides notifications that look like they hold a code**, including callers and senders shown as
+  phone numbers. Such calls are still timed and guarded, but the number is unknown, so the multi-day
+  "same caller" check does not work for them and those messages are not scanned. Use Share to check them.
+- Without the contacts permission, a caller shown by name is treated as known.
+- Some phone brands stop background apps. Turn off battery limits for Scam Guard there.
+- Google Play restricts SMS, all-packages and similar permissions. Publishing would need changes.
+
+## To do (V3)
+
+Alert when monitoring is switched off (needs a server), drill mode, voice alerts, Punjabi, weekly report.
