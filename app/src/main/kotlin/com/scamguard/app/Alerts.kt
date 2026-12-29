@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit
 fun Context.explain(s: Signal): String = when (s.reason) {
     Reason.SCAM_MESSAGE -> getString(R.string.r_scam_message)
     Reason.SECRECY_MESSAGE -> getString(R.string.r_secrecy)
-    Reason.LONG_UNKNOWN_CALL -> getString(R.string.r_long_call, s.value)
+    Reason.LONG_UNKNOWN_CALL -> getString(if (GuardState.live.value.unsure) R.string.r_long_unsure else R.string.r_long_call, s.value)
     Reason.VERY_LONG_UNKNOWN_CALL -> getString(R.string.r_very_long)
     Reason.MISSED_FAMILY -> getString(R.string.r_missed, s.value)
     Reason.REPEAT_CALLER -> getString(R.string.r_repeat, s.value)

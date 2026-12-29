@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i_1">It notices long calls and risky apps. Share a doubtful message to it to check it.</string>
+    <string name="s_watch_d">Checks long calls, new apps and payment apps. Messages are checked only when you share them.</string>
+    <string name="h_off_d">Calls and new apps are not being checked.</string>
+    <string name="n_stopped_text">Open the app to start it again.</string>
+    <string name="pdf_note">Recorded automatically on this phone. It shows warning signs and times. It does not prove who the caller was or that a crime took place.</string>
+</resources>

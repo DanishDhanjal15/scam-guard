@@ -53,7 +53,7 @@ fun android.content.Context.describe(e: GuardEvent): String {
     val app by lazy { Apps.label(this, e.subject) }
     val mins = ((e.time - e.start) / 60_000).toInt()
     return when (e.type) {
-        EventType.CALL_ENDED -> getString(if (e.unknownCaller) R.string.e_call_unknown else R.string.e_call_known, e.detail.ifBlank { getString(R.string.e_hidden) }, mins)
+        EventType.CALL_ENDED -> if (e.detail == Watcher.UNSURE) getString(R.string.e_call_unsure, mins) else getString(if (e.unknownCaller) R.string.e_call_unknown else R.string.e_call_known, e.detail.ifBlank { getString(R.string.e_hidden) }, mins)
         EventType.MISSED_KNOWN_CALL -> getString(R.string.e_missed, e.detail)
         EventType.SCAM_MESSAGE -> getString(R.string.e_scam, e.subject, e.detail.split(',').mapNotNull { f ->
             runCatching { getString(TextFlag.valueOf(f).label()) }.getOrNull() }.joinToString(", "))

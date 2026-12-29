@@ -39,6 +39,8 @@ class MainActivity : ComponentActivity() {
         setContent { GuardTheme { Surface(color = MaterialTheme.colorScheme.background) { Root(shared) } } }
     }
 
+    override fun onResume() { super.onResume(); if (Store.introDone) startMonitor(this) }
+
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); read(intent) }
 
     private fun read(i: Intent) {
@@ -52,8 +54,9 @@ class MainActivity : ComponentActivity() {
 private enum class Tab(val label: Int) { HOME(R.string.tab_home), TIMELINE(R.string.tab_timeline), CHECK(R.string.tab_check), FAMILY(R.string.tab_family), SETTINGS(R.string.tab_settings) }
 
 @Composable private fun Root(shared: MutableStateFlow<Shared?>) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     var intro by remember { mutableStateOf(!Store.introDone) }
-    if (intro) { Intro { Store.introDone = true; intro = false }; return }
+    if (intro) { Intro { Store.introDone = true; intro = false; startMonitor(ctx) }; return }
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
     var recovery by rememberSaveable { mutableStateOf(false) }
     val incoming by shared.collectAsState()

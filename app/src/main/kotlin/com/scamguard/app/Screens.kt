@@ -52,8 +52,8 @@ private val tall = Modifier.fillMaxWidth().heightIn(min = 56.dp)
 /** Re-reads permission state every second while visible, because it is changed in system screens. */
 @Composable private fun missing(): List<Access> {
     val ctx = LocalContext.current
-    return produceState(Access.entries.filter { !it.granted(ctx) }) {
-        while (true) { delay(1000); value = Access.entries.filter { !it.granted(ctx) } }
+    return produceState(Access.used.filter { !it.granted(ctx) }) {
+        while (true) { delay(1000); value = Access.used.filter { !it.granted(ctx) } }
     }.value
 }
 
@@ -64,6 +64,8 @@ private val tall = Modifier.fillMaxWidth().heightIn(min = 56.dp)
         // Refused for good: Android shows no dialog any more, so go to the settings page.
         if (!ok && ctx.activity()?.shouldShowRequestPermissionRationale(a.runtime!!) == false) openSettings()
     }
+    // Android answers a role request only when it is started for a result.
+    val role = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f)) {
             Text(stringResource(a.title), style = MaterialTheme.typography.titleMedium)
@@ -71,7 +73,9 @@ private val tall = Modifier.fillMaxWidth().heightIn(min = 56.dp)
         }
         if (on) Text(stringResource(R.string.s_on), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
         else FilledTonalButton({
-            if (a.runtime != null && (a != Access.ALERTS || TIRAMISU)) ask.launch(a.runtime) else openSettings()
+            if (a == Access.CALL_SCREEN && android.os.Build.VERSION.SDK_INT >= 29)
+                role.launch(ctx.getSystemService(android.app.role.RoleManager::class.java).createRequestRoleIntent(android.app.role.RoleManager.ROLE_CALL_SCREENING))
+            else if (a.runtime != null && (a != Access.ALERTS || TIRAMISU)) ask.launch(a.runtime) else openSettings()
         }) { Text(stringResource(R.string.h_turn_on)) }
     }
 }
@@ -79,9 +83,9 @@ private val tall = Modifier.fillMaxWidth().heightIn(min = 56.dp)
 @Composable fun HomeScreen(openFamily: () -> Unit, openRecovery: () -> Unit) {
     val ctx = LocalContext.current
     val version by Store.version.collectAsState()
-    val live by GuardListener.live.collectAsState()
+    val live by GuardState.live.collectAsState()
     val clock by produceState(0) { while (true) { delay(5000); value++ } }
-    val a = remember(version, live, clock) { GuardListener.assess() }
+    val a = remember(version, live, clock) { GuardState.assess() }
     val missing = missing()
     val scope = rememberCoroutineScope()
     val working = Store.monitoring && missing.none { it.essential } && live.connected
@@ -106,7 +110,7 @@ private val tall = Modifier.fillMaxWidth().heightIn(min = 56.dp)
             Text(stringResource(R.string.h_setup), style = MaterialTheme.typography.titleMedium)
             Note(stringResource(R.string.h_setup_d))
             missing.forEach { AccessRow(it, false) }
-            if (TIRAMISU && missing.any { it.essential }) {
+            if (!BuildConfig.LITE && TIRAMISU && missing.any { it.essential }) {
                 Note(stringResource(R.string.h_restricted))
                 TextButton({ ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))) }) {
                     Text(stringResource(R.string.h_app_info))
@@ -233,7 +237,7 @@ fun Context.dial(n: String) { runCatching { startActivity(Intent(Intent.ACTION_D
         LanguagePicker()
         Panel {
             Text(stringResource(R.string.s_perms), style = MaterialTheme.typography.titleMedium)
-            Access.entries.forEach { AccessRow(it, it !in missing) }
+            Access.used.forEach { AccessRow(it, it !in missing) }
         }
         val known = remember(version) { Store.trustedCallers }
         if (known.isNotEmpty()) Panel {

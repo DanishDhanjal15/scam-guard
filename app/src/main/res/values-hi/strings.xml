@@ -213,4 +213,14 @@
     <string name="h_hidden">कुछ मैसेज जाँचे नहीं जा सकते</string>
     <string name="h_hidden_d">नंबर वाले कुछ मैसेज Android इस ऐप से छिपाता है। किसी मैसेज पर शक हो तो उसे Scam Guard में शेयर करें।</string>
     <string name="e_hidden">(नंबर Android ने छिपाया)</string>
+    <string name="acc_calls">कॉल करने वाले का नंबर</string>
+    <string name="acc_calls_why">फ़ोन कॉल पर अनजान और सेव किए नंबर में फ़र्क करने के लिए। कोई कॉल ब्लॉक नहीं होती।</string>
+    <string name="r_long_unsure">%1$d मिनट की इंटरनेट कॉल। ऐप नहीं देख सकता कि किससे है।</string>
+    <string name="e_call_unsure">इंटरनेट कॉल, %1$d मिनट। कॉल किससे थी, ऐप नहीं देख सकता।</string>
+    <string name="q_title">क्या आप इन्हें जानते हैं?</string>
+    <string name="q_text">आप लंबी कॉल पर हैं और पेमेंट ऐप खोला है। क्या आप कॉल वाले व्यक्ति को खुद जानते हैं?</string>
+    <string name="q_no">नहीं, या पक्का नहीं पता</string>
+    <string name="q_yes">हाँ, मैं जानता/जानती हूँ</string>
+    <string name="lite_on">Scam Guard जोखिम वाली कॉल पर नज़र रख रहा है</string>
+    <string name="ch_on">निगरानी</string>
 </resources>

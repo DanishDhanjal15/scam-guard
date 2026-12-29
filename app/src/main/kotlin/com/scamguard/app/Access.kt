@@ -2,6 +2,7 @@ package com.scamguard.app
 
 import android.Manifest
 import android.app.AppOpsManager
+import android.app.role.RoleManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -19,7 +20,14 @@ enum class Access(val title: Int, val why: Int, val runtime: String? = null) {
     OVERLAY(R.string.acc_overlay, R.string.acc_overlay_why),
     ALERTS(R.string.acc_alerts, R.string.acc_alerts_why, "android.permission.POST_NOTIFICATIONS"),
     SMS(R.string.acc_sms, R.string.acc_sms_why, Manifest.permission.SEND_SMS),
-    CONTACTS(R.string.acc_contacts, R.string.acc_contacts_why, Manifest.permission.READ_CONTACTS);
+    CONTACTS(R.string.acc_contacts, R.string.acc_contacts_why, Manifest.permission.READ_CONTACTS),
+    CALL_SCREEN(R.string.acc_calls, R.string.acc_calls_why);
+
+    companion object {
+        val used = entries.filter {
+            when (it) { NOTIFICATIONS -> !BuildConfig.LITE; CALL_SCREEN -> BuildConfig.LITE && Build.VERSION.SDK_INT >= 29; else -> true }
+        }
+    }
 
     fun granted(c: Context): Boolean = when (this) {
         NOTIFICATIONS -> c.packageName in NotificationManagerCompat.getEnabledListenerPackages(c)
@@ -30,6 +38,7 @@ enum class Access(val title: Int, val why: Int, val runtime: String? = null) {
         }
         OVERLAY -> Settings.canDrawOverlays(c)
         ALERTS -> NotificationManagerCompat.from(c).areNotificationsEnabled()
+        CALL_SCREEN -> Build.VERSION.SDK_INT >= 29 && c.getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_CALL_SCREENING)
         SMS, CONTACTS -> c.checkSelfPermission(runtime!!) == PackageManager.PERMISSION_GRANTED
     }
 
@@ -39,7 +48,7 @@ enum class Access(val title: Int, val why: Int, val runtime: String? = null) {
         return when (this) {
             NOTIFICATIONS -> if (Build.VERSION.SDK_INT >= 30)
                 Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(
-                    Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, ComponentName(c, GuardListener::class.java).flattenToString())
+                    Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, ComponentName(c.packageName, "com.scamguard.app.GuardListener").flattenToString())
             else Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
             USAGE -> Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
             OVERLAY -> Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, app)

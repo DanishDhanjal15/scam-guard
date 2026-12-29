@@ -14,13 +14,26 @@ payment app opened) into one explained risk level. Hindi and English.
 | `app/` | The Android app. |
 | `testkit/` | Separate app that posts **simulated** calls and messages. Only debug builds listen to it. |
 
+## Two versions
+
+| | Lite | Full |
+|---|---|---|
+| Install | Browser download | USB with `adb install` |
+| Knows a call is on from | audio state | call notifications |
+| Internet call (WhatsApp) caller | not visible, so the app asks | visible unless Android hides it |
+| Phone call number | Call Screening role | notification |
+| Missed family calls, automatic message check | no | yes |
+
+Google Play Protect in India blocks apps that declare notification access when they come from a browser, chat
+or file manager. Lite does not declare it. Both have the same app id, so one replaces the other.
+
 ## Build and test
 
     export JAVA_HOME=~/Android/jdk21
     ./gradlew :core:test
-    ./gradlew :app:assembleDebug :testkit:assembleDebug
+    ./gradlew :app:assembleLiteDebug :app:assembleFullDebug :testkit:assembleDebug
 
-`app-debug.apk` is for testing with the test kit. For a real phone use `./gradlew :app:assembleRelease`.
+Debug APKs are for testing with the test kit. For a real phone use `./gradlew :app:assembleRelease`.
 The release build is signed with the local debug key, so it is not suitable for publishing.
 
 ## Risk levels

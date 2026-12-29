@@ -213,4 +213,14 @@
     <string name="h_hidden">Some messages cannot be checked</string>
     <string name="h_hidden_d">Android hides some messages with numbers from this app. If a message worries you, share it to Scam Guard.</string>
     <string name="e_hidden">(number hidden by Android)</string>
+    <string name="acc_calls">Caller number</string>
+    <string name="acc_calls_why">To tell a stranger from a saved contact on phone calls. No call is blocked.</string>
+    <string name="r_long_unsure">An internet call for %1$d minutes. The app cannot see who it is with.</string>
+    <string name="e_call_unsure">Internet call, %1$d min. Caller not visible to the app.</string>
+    <string name="q_title">Do you know this person?</string>
+    <string name="q_text">You have been on a long call and opened a payment app. Do you personally know the person on the call?</string>
+    <string name="q_no">No, or I am not sure</string>
+    <string name="q_yes">Yes, I know them</string>
+    <string name="lite_on">Scam Guard is watching for risky calls</string>
+    <string name="ch_on">Watching</string>
 </resources>

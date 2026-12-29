@@ -9,8 +9,8 @@ android {
         applicationId = "com.scamguard.app"
         minSdk = 28
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.2.0"
+        versionCode = 2
+        versionName = "0.2.1"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
     buildTypes {
@@ -19,6 +19,12 @@ android {
             // Debug key: fine for installing on your own phones, NOT for publishing.
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
+    flavorDimensions += "source"
+    productFlavors {
+        // Full reads notifications. Play Protect blocks such apps when installed from a browser or chat in India.
+        create("full") { dimension = "source"; buildConfigField("boolean", "LITE", "false") }
+        create("lite") { dimension = "source"; versionNameSuffix = "-lite"; buildConfigField("boolean", "LITE", "true") }
     }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
