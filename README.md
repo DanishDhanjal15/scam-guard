@@ -57,6 +57,16 @@ Points and time limits are in `RiskEngine.kt`. They are hand-chosen starting val
 - Some phone brands stop background apps. Turn off battery limits for Scam Guard there.
 - Google Play restricts SMS, all-packages and similar permissions. Publishing would need changes.
 
-## To do (V3)
+- **Xiaomi** blocks screens opened from the background and leaves the listener stopped unless "Display pop-up windows
+  while running in background" and "Autostart" are on. Setup asks for both. If the stop screen is blocked, a plain
+  window (`GuardOverlay.kt`) is shown instead; a payment app may hide that window, so the permission is still needed.
+- Spoken warnings use the alarm volume, so the person on the call may hear them. They can be turned off in Settings.
 
-Alert when monitoring is switched off (needs a server), drill mode, voice alerts, Punjabi, weekly report.
+## Added in 0.3.0
+
+Practice calls with a score, lessons, spoken warnings (offline voices only), family code word with a reminder during
+calls with strangers.
+
+## To do
+
+Punjabi, weekly report, alert when monitoring is switched off (needs a server).

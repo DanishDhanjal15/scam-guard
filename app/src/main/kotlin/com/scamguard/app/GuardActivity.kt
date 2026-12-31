@@ -44,6 +44,7 @@ class GuardActivity : ComponentActivity() {
         enableEdgeToEdge()
         val pkg = intent.getStringExtra("pkg").orEmpty()
         val why = intent.getStringArrayListExtra("why").orEmpty()
+        if (b == null) log(EventType.GUARD_SHOWN, pkg)
         setContent { GuardTheme { Screen(why, pkg) } }
     }
 
@@ -61,8 +62,12 @@ class GuardActivity : ComponentActivity() {
         runCatching { startActivity(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))) }
     }
 
+    override fun onStart() { super.onStart(); GuardState.guardVisible = true; GuardOverlay.hide() }
+
     override fun onStop() {
         super.onStop()
+        GuardState.guardVisible = false
+        if (!isChangingConfigurations) Voice.stop()
         if (!isChangingConfigurations && !settled) finishAndRemoveTask()
     }
 
@@ -80,6 +85,7 @@ class GuardActivity : ComponentActivity() {
             }, no = { GuardState.watcher?.answered(false); unsure = false })
             return
         }
+        LaunchedEffect(Unit) { Voice.warn(this@GuardActivity, R.string.voice_stop) }
         val light = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFF7A120D))
         val outline = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
         val line = androidx.compose.foundation.BorderStroke(1.5.dp, Color.White)
@@ -92,6 +98,7 @@ class GuardActivity : ComponentActivity() {
                     Text(stringResource(R.string.g_why), style = MaterialTheme.typography.titleMedium)
                     why.forEach { Text("•  $it", style = MaterialTheme.typography.bodyLarge) }
                 }
+                if (Store.codeWord.isNotEmpty()) Text(stringResource(R.string.g_code), style = MaterialTheme.typography.bodyLarge)
                 if (secret == null) {
                     Text(stringResource(R.string.g_question), style = MaterialTheme.typography.titleMedium)
                     Button({ secret = true; log(EventType.GUARD_SAID_SECRET, pkg) }, full, colors = light) { Text(stringResource(R.string.yes)) }

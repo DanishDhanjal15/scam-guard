@@ -47,7 +47,7 @@ private tailrec fun Context.activity(): Activity? = when (this) { is Activity ->
 
 @Composable fun Note(text: String) = Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
-private val tall = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+val tall = Modifier.fillMaxWidth().heightIn(min = 56.dp)
 
 /** Re-reads permission state every second while visible, because it is changed in system screens. */
 @Composable private fun missing(): List<Access> {
@@ -80,7 +80,7 @@ private val tall = Modifier.fillMaxWidth().heightIn(min = 56.dp)
     }
 }
 
-@Composable fun HomeScreen(openFamily: () -> Unit, openRecovery: () -> Unit) {
+@Composable fun HomeScreen(openFamily: () -> Unit, open: (Sub) -> Unit) {
     val ctx = LocalContext.current
     val version by Store.version.collectAsState()
     val live by GuardState.live.collectAsState()
@@ -127,7 +127,14 @@ private val tall = Modifier.fillMaxWidth().heightIn(min = 56.dp)
         }
         if (ready) Note(stringResource(R.string.h_sos_d))
         OutlinedButton({ ctx.dial("1930") }, tall) { Text(stringResource(R.string.call_1930)) }
-        OutlinedButton(openRecovery, tall) { Text(stringResource(R.string.h_help)) }
+        OutlinedButton({ open(Sub.RECOVERY) }, tall) { Text(stringResource(R.string.h_help)) }
+        Panel {
+            Text(stringResource(R.string.h_learn), style = MaterialTheme.typography.titleMedium)
+            Note(stringResource(R.string.h_learn_d))
+            FilledTonalButton({ open(Sub.DRILL) }, tall) { Text(stringResource(R.string.d_title)) }
+            FilledTonalButton({ open(Sub.LEARN) }, tall) { Text(stringResource(R.string.l_title)) }
+            FilledTonalButton({ open(Sub.CODE) }, tall) { Text(stringResource(R.string.w_title)) }
+        }
     }
 }
 
@@ -233,6 +240,10 @@ fun Context.dial(n: String) { runCatching { startActivity(Intent(Intent.ACTION_D
     Page {
         Title(R.string.tab_settings)
         Toggle(R.string.s_watch, R.string.s_watch_d, remember(version) { Store.monitoring }) { Store.monitoring = it }
+        Toggle(R.string.s_voice, R.string.s_voice_d, remember(version) { Store.voice }) { Store.voice = it; if (!it) Voice.stop() }
+        var silent by remember { mutableStateOf(false) }
+        OutlinedButton({ Voice.speak(ctx, ctx.getString(R.string.voice_stop), alarm = true) { silent = !it } }, tall) { Text(stringResource(R.string.s_voice_try)) }
+        if (silent) Note(stringResource(R.string.voice_missing))
         Text(stringResource(R.string.s_lang), style = MaterialTheme.typography.titleMedium)
         LanguagePicker()
         Panel {

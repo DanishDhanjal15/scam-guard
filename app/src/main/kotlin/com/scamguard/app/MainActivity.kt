@@ -53,19 +53,22 @@ class MainActivity : ComponentActivity() {
 
 private enum class Tab(val label: Int) { HOME(R.string.tab_home), TIMELINE(R.string.tab_timeline), CHECK(R.string.tab_check), FAMILY(R.string.tab_family), SETTINGS(R.string.tab_settings) }
 
+/** Pages opened from Home, above the tabs. */
+enum class Sub { RECOVERY, DRILL, LEARN, CODE }
+
 @Composable private fun Root(shared: MutableStateFlow<Shared?>) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var intro by remember { mutableStateOf(!Store.introDone) }
     if (intro) { Intro { Store.introDone = true; intro = false; startMonitor(ctx) }; return }
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
-    var recovery by rememberSaveable { mutableStateOf(false) }
+    var sub by rememberSaveable { mutableStateOf<Sub?>(null) }
     val incoming by shared.collectAsState()
-    LaunchedEffect(incoming) { if (incoming != null) { tab = Tab.CHECK; recovery = false } }
-    BackHandler(recovery || tab != Tab.HOME) { if (recovery) recovery = false else tab = Tab.HOME }
+    LaunchedEffect(incoming) { if (incoming != null) { tab = Tab.CHECK; sub = null } }
+    BackHandler(sub != null || tab != Tab.HOME) { if (sub != null) sub = null else tab = Tab.HOME }
     Scaffold(bottomBar = {
         NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
             Tab.entries.forEach { t ->
-                NavigationBarItem(selected = tab == t, onClick = { tab = t; recovery = false },
+                NavigationBarItem(selected = tab == t, onClick = { tab = t; sub = null },
                     icon = {
                         Icon(when (t) {
                             Tab.HOME -> Icons.Filled.Home; Tab.TIMELINE -> Icons.AutoMirrored.Filled.List; Tab.CHECK -> Icons.Filled.Search
@@ -77,13 +80,18 @@ private enum class Tab(val label: Int) { HOME(R.string.tab_home), TIMELINE(R.str
         }
     }) { pad ->
         Box(Modifier.padding(pad).consumeWindowInsets(pad).fillMaxSize()) {
-            if (recovery) RecoveryScreen { recovery = false }
-            else when (tab) {
-                Tab.HOME -> HomeScreen(openFamily = { tab = Tab.FAMILY }, openRecovery = { recovery = true })
+            when (sub) {
+                Sub.RECOVERY -> RecoveryScreen { sub = null }
+                Sub.DRILL -> DrillScreen { sub = null }
+                Sub.LEARN -> LearnScreen({ sub = null }) { sub = Sub.DRILL }
+                Sub.CODE -> CodeWordScreen { sub = null }
+                null -> when (tab) {
+                Tab.HOME -> HomeScreen(openFamily = { tab = Tab.FAMILY }, open = { sub = it })
                 Tab.TIMELINE -> TimelineScreen()
                 Tab.CHECK -> CheckScreen(incoming) { shared.value = null }
                 Tab.FAMILY -> FamilyScreen()
                 Tab.SETTINGS -> SettingsScreen()
+                }
             }
         }
     }

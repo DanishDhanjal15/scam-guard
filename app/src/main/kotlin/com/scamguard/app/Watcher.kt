@@ -25,6 +25,7 @@ object GuardState {
     val live = MutableStateFlow(LiveState())
     /** The running monitor, so that the stop screen can report the answer to "do you know this person?". */
     var watcher: Watcher? = null
+    var guardVisible = false
     private val passes = mutableMapOf<String, Long>()
     /** The person chose to continue: do not interrupt that app again for ten minutes. */
     fun pass(pkg: String) { passes[pkg] = System.currentTimeMillis() + 10 * 60_000 }
@@ -149,11 +150,12 @@ class Watcher(private val ctx: Context) {
         val now = System.currentTimeMillis()
         val watching = GuardState.live.value.call?.unknown == true || now < pollUntil
         if (Store.monitoring && (waiting || watching)) main.postDelayed(tick, 1000)
-        else lastUsageQuery = 0
+        else { lastUsageQuery = 0; GuardOverlay.hide() }
     }
 
     private fun poll() {
         beforePoll()
+        remindCodeWord()
         if (!ctx.getSystemService(PowerManager::class.java).isInteractive) return
         if (Access.USAGE.granted(ctx)) updateFront()
         val now = System.currentTimeMillis()
@@ -163,8 +165,20 @@ class Watcher(private val ctx: Context) {
             moneySeen[front] = now
             Store.add(GuardEvent(EventType.MONEY_APP_OPENED, now, front))
         }
+        if (!moneyFront) GuardOverlay.hide()
         val a = evaluate()
         if (moneyFront && GuardState.engine().shouldGuard(a) && !GuardState.passed(front)) showGuard(front, a)
+    }
+
+    /** What is said on a call cannot be heard, so this is a general reminder, once per call with a stranger. */
+    private fun remindCodeWord() {
+        val call = GuardState.live.value.call ?: return
+        if (!call.unknown || call.key in Store.trustedCallers || Store.codeWord.isEmpty()) return
+        if (System.currentTimeMillis() - call.start < (if (Store.fastTest) 3_000 else 60_000)) return
+        once("code:${call.start}", 24 * 3_600_000L) {
+            val c = ctx.localized()
+            Notify.show(ctx, 6, c.getString(R.string.n_code), c.getString(R.string.n_code_text), false)
+        }
     }
 
     private fun updateFront() {
@@ -181,9 +195,11 @@ class Watcher(private val ctx: Context) {
 
     private fun showGuard(pkg: String, a: Assessment) {
         once("guard:$pkg", 3000) {
-            Store.add(GuardEvent(EventType.GUARD_SHOWN, System.currentTimeMillis(), pkg))
+            if (GuardState.guardVisible || GuardOverlay.visible || !Access.OVERLAY.granted(ctx)) return@once
             // Android lets an app open a screen from the background only with "display over other apps".
-            if (Access.OVERLAY.granted(ctx)) ctx.startActivity(GuardActivity.intent(ctx, pkg, a))
+            runCatching { ctx.startActivity(GuardActivity.intent(ctx, pkg, a)) }
+            // Xiaomi and others drop the request without any error, so look whether the screen really came.
+            main.postDelayed({ if (!GuardState.guardVisible && front == pkg) GuardOverlay.show(ctx, pkg, a) }, 1200)
         }
     }
 
@@ -235,6 +251,7 @@ class Watcher(private val ctx: Context) {
             val unsure = GuardState.live.value.unsure
             if (!unsure || a.level >= Level.DANGER) Notify.level(ctx, a)
             if (!unsure) FamilyAlert.auto(ctx, a)
+            if (!unsure && a.level >= Level.DANGER) Voice.warn(ctx, if (a.level == Level.EMERGENCY) R.string.voice_stop else R.string.voice_danger)
         }
         notified = a.level
         return a

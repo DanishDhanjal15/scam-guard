@@ -84,6 +84,12 @@ object Store {
     var autoAlert: Boolean get() = prefs.getBoolean("auto", true); set(v) = set("auto", v)
     /** Android has hidden at least one message from us, so checking is incomplete. */
     var hiddenSeen: Boolean get() = prefs.getBoolean("hidden", false); set(v) = set("hidden", v)
+    /** Spoken warnings. */
+    var voice: Boolean get() = prefs.getBoolean("voice", true); set(v) = set("voice", v)
+    /** Never put into an SMS, a notification, the timeline or the PDF. */
+    var codeWord: String get() = prefs.getString("codeWord", "")!!; set(v) = set("codeWord", v)
+    fun drillBest(scene: String): Int? = prefs.getLong("drill_$scene", -1).toInt().takeIf { it >= 0 }
+    fun saveDrill(scene: String, score: Int) { if (score > (drillBest(scene) ?: -1)) set("drill_$scene", score.toLong()) }
     var ownerName: String get() = prefs.getString("owner", "")!!; set(v) = set("owner", v)
     /** Debug builds only: one minute counts as one second. */
     var fastTest: Boolean get() = BuildConfig.DEBUG && prefs.getBoolean("fast", false); set(v) = set("fast", v)

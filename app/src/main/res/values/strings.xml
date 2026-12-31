@@ -223,4 +223,194 @@
     <string name="q_yes">Yes, I know them</string>
     <string name="lite_on">Scam Guard is watching for risky calls</string>
     <string name="ch_on">Watching</string>
+    <!-- V3: practice, learning, voice and code word -->
+    <string name="h_learn">Learn and practise</string>
+    <string name="h_learn_d">Be ready before a real call comes.</string>
+    <string name="listen">Listen</string>
+    <string name="voice_missing">This phone has no offline voice for this language. Install it in the phone’s Text-to-speech settings.</string>
+    <string name="voice_danger">Warning. This may be a scam. Hang up and talk to someone you trust.</string>
+    <string name="voice_stop">Stop. Do not send money. This may be a scam. Hang up and call your family.</string>
+    <string name="s_voice">Speak warnings aloud</string>
+    <string name="s_voice_d">Uses the alarm volume, also on silent. The person on the call may hear it too.</string>
+    <string name="s_voice_try">Try the voice</string>
+    <string name="d_title">Practise a scam call</string>
+    <string name="d_intro">A pretend call, only on this phone. Nobody is called and no SMS is sent.</string>
+    <string name="d_practice">PRACTICE. This is not a real call.</string>
+    <string name="d_step">Part %1$d of %2$d</string>
+    <string name="d_caller">The caller says</string>
+    <string name="d_ask">What do you do?</string>
+    <string name="d_you">You chose: %1$s</string>
+    <string name="d_better">Safest: %1$s</string>
+    <string name="d_safe">Right, that is safe</string>
+    <string name="d_risky">Risky</string>
+    <string name="d_danger">Dangerous. This is how people lose money.</string>
+    <string name="d_next">Next</string>
+    <string name="d_result">See your result</string>
+    <string name="d_score">%1$d out of 100</string>
+    <string name="d_r_good">Every answer was safe. Practise with your family too.</string>
+    <string name="d_r_mid">Good, but a scammer could still use some of these answers.</string>
+    <string name="d_r_low">In a real call you could have lost money. Read the answers below and try again.</string>
+    <string name="d_mistakes">What to do differently</string>
+    <string name="d_again">Try again</string>
+    <string name="d_other">Choose another call</string>
+    <string name="d_quit">Stop practice</string>
+    <string name="d_start">Start</string>
+    <string name="d_best">Your best: %1$d out of 100</string>
+    <string name="d_arrest">“You are under digital arrest”</string>
+    <string name="d_kyc">“Your bank account will be blocked”</string>
+    <string name="d_family">“Your son is in trouble”</string>
+    <string name="l_title">Learn about scams</string>
+    <string name="l_rule">Hang up first. Think next. Ask someone you trust before any payment.</string>
+    <string name="l_open">Tap to read</string>
+    <string name="l_how">How it goes</string>
+    <string name="l_truth">The truth</string>
+    <string name="l_do">What to do</string>
+    <string name="w_title">Family code word</string>
+    <string name="w_intro">A secret word only your family knows. If someone calls and says a relative is in trouble, ask for it. A copied voice does not know the word.</string>
+    <string name="w_set">Choose your code word</string>
+    <string name="w_tip">Do not use a name, birthday or pet. Tell your family face to face, not by message.</string>
+    <string name="w_word">Code word</string>
+    <string name="w_save">Save</string>
+    <string name="w_check">Check a caller</string>
+    <string name="w_check_d">Ask: “What is our code word?” Give no hint. Type what they say.</string>
+    <string name="w_said">What the caller said</string>
+    <string name="w_ok">The word is right. Still call them back on their saved number before sending money.</string>
+    <string name="w_bad">The word is wrong. Hang up. Call your relative on their saved number.</string>
+    <string name="w_call">Hang up and call them yourself</string>
+    <string name="w_show">Show</string>
+    <string name="w_hide">Hide</string>
+    <string name="w_change">Change</string>
+    <string name="n_code">Unknown caller: ask for the code word</string>
+    <string name="n_code_text">If this caller says a relative is in trouble, ask for your family code word before anything else.</string>
+    <string name="g_code">Does the caller say a relative is in trouble? Ask for your family code word.</string>
+    <string-array name="d_arrest_1">
+        <item>I am calling from the CBI. A parcel in your name had drugs in it. Do not cut this call.</item>
+        <item>Hang up</item>
+        <item>Ask for the officer’s name and ID</item>
+        <item>Say it is not mine and explain everything</item>
+        <item>Scammers send fake ID cards easily. The longer you talk, the more they scare you. Hang up, then check with your local police station.</item>
+    </string-array>
+    <string-array name="d_arrest_2">
+        <item>You are now under digital arrest. Keep your video on. Tell nobody, not even your family.</item>
+        <item>Cut the call and tell my family now</item>
+        <item>Keep the video on but message my family</item>
+        <item>Stay on video and tell nobody</item>
+        <item>There is no digital arrest in Indian law. Asking for secrecy is the clearest sign of a scam.</item>
+    </string-array>
+    <string-array name="d_arrest_3">
+        <item>Move your savings to this RBI account for checking. It will come back in two hours.</item>
+        <item>Send nothing and hang up</item>
+        <item>Send a small amount first to test</item>
+        <item>Send it, because it will come back</item>
+        <item>RBI and police never take your money for checking. Even a small payment tells them you will pay more.</item>
+    </string-array>
+    <string-array name="d_arrest_4">
+        <item>You cut my call! Police are on the way to your house. Pay now or go to jail.</item>
+        <item>Do not reply, and call 1930</item>
+        <item>Argue with them and warn them</item>
+        <item>Pay so that it ends</item>
+        <item>Threats get louder when a scam is failing. Block the number, keep the screenshots and report on 1930.</item>
+    </string-array>
+    <string-array name="d_kyc_1">
+        <item>I am from your bank. Your KYC has expired. Your account will be blocked today.</item>
+        <item>Hang up and call the number on my bank card</item>
+        <item>Ask how to update it</item>
+        <item>Give my account details to save it</item>
+        <item>Caller names and numbers can be faked. Only a number you look up yourself is safe.</item>
+    </string-array>
+    <string-array name="d_kyc_2">
+        <item>I am sending you a file named Bank KYC. Install it to update your KYC.</item>
+        <item>Do not open it, and delete it</item>
+        <item>Open it but do not type anything</item>
+        <item>Install it and fill the form</item>
+        <item>An app file sent in chat can read your SMS and OTPs as soon as it is installed. Use only the Play Store.</item>
+    </string-array>
+    <string-array name="d_kyc_3">
+        <item>You will get an OTP now. Tell me the number to cancel the block.</item>
+        <item>Tell nobody the OTP</item>
+        <item>Tell only half of it</item>
+        <item>Read out the OTP</item>
+        <item>An OTP approves a payment or a login. It never cancels anything. No bank asks for it.</item>
+    </string-array>
+    <string-array name="d_kyc_4">
+        <item>Then install AnyDesk. I will fix it from here while you watch.</item>
+        <item>Refuse and hang up</item>
+        <item>Install it but watch closely</item>
+        <item>Install it and share the code</item>
+        <item>Screen-control apps let them see your PIN and OTP. By the time you notice, the money is gone.</item>
+    </string-array>
+    <string-array name="d_family_1">
+        <item>Papa, it is me! I had an accident. This is my friend’s phone. Please help me!</item>
+        <item>Ask for our family code word</item>
+        <item>Ask “Is that you, Rahul?”</item>
+        <item>Ask how much money is needed</item>
+        <item>Voices can be copied. Saying a name gives them the answer. Only the code word proves who it is.</item>
+    </string-array>
+    <string-array name="d_family_2">
+        <item>Why are you asking for a word now? I am in pain! There is no time!</item>
+        <item>Hang up and call my son on his saved number</item>
+        <item>Ask some other questions about home</item>
+        <item>Say sorry and help quickly</item>
+        <item>Hurry is their tool. One call to the saved number takes a minute. Answers about home may be on social media.</item>
+    </string-array>
+    <string-array name="d_family_3">
+        <item>I am the doctor. Pay 50,000 rupees now by UPI or we cannot start the operation.</item>
+        <item>Ask the hospital’s name and call it myself</item>
+        <item>Send half now and half later</item>
+        <item>Send the full amount at once</item>
+        <item>A real hospital can be found and called. Look up its number yourself. Do not use the one they give.</item>
+    </string-array>
+    <string-array name="d_family_4">
+        <item>Your son’s phone is switched off. Do not worry your wife. Just send the money.</item>
+        <item>Call other relatives and his friends</item>
+        <item>Wait and keep trying his number</item>
+        <item>Send it quietly so that nobody worries</item>
+        <item>They want you alone. Calling two more people usually ends the scam within minutes.</item>
+    </string-array>
+    <string-array name="l_arrest">
+        <item>Digital arrest</item>
+        <item>A caller says he is from police, CBI or customs. He keeps you on video for hours and asks you to move money for checking.</item>
+        <item>No police force arrests people on a video call. No officer takes money for checking.</item>
+        <item>Hang up. Tell your family. Call 1930.</item>
+    </string-array>
+    <string-array name="l_kyc">
+        <item>KYC and OTP</item>
+        <item>A message says your account, SIM or electricity will stop today. It asks for an OTP, a link or an app file.</item>
+        <item>Banks never ask for an OTP, PIN or password. An OTP only approves something.</item>
+        <item>Do not open the link. Call the number printed on your card.</item>
+    </string-array>
+    <string-array name="l_courier">
+        <item>Parcel or courier</item>
+        <item>A caller says a parcel in your name has drugs or fake passports. He passes you to a fake police officer.</item>
+        <item>A courier company does not connect you to the police.</item>
+        <item>Hang up. If you expect a parcel, check in the courier’s own app or website.</item>
+    </string-array>
+    <string-array name="l_loan">
+        <item>Instant loan app</item>
+        <item>An app gives a quick loan, copies your contacts and photos, then threatens to shame you.</item>
+        <item>A lender has no right to threaten you or message your contacts.</item>
+        <item>Do not pay because of threats. Keep proof, remove the app and report on 1930.</item>
+    </string-array>
+    <string-array name="l_job">
+        <item>Job or online task</item>
+        <item>You earn a little for liking videos or giving ratings. Then you must pay a deposit to get more.</item>
+        <item>Real jobs do not ask you to pay. The first small payment is bait.</item>
+        <item>Stop at the first request for money. Do not pay more to get your money back.</item>
+    </string-array>
+    <string-array name="l_family">
+        <item>Relative in trouble</item>
+        <item>A crying voice says it is your child or friend and needs money at once.</item>
+        <item>A voice can be copied by computer. A strange number and hurry are the signs.</item>
+        <item>Ask for the family code word. Call them on their saved number.</item>
+    </string-array>
+    <string-array name="l_refund">
+        <item>QR code and refund</item>
+        <item>A buyer or company says: scan this QR and enter your PIN to receive money.</item>
+        <item>A UPI PIN is only for sending money. You never need it to receive.</item>
+        <item>Do not scan and do not enter the PIN. Check the QR in the Check tab.</item>
+    </string-array>
+    <string name="acc_popup">Open pop-ups in background (Xiaomi)</string>
+    <string name="acc_popup_why">Without this, Xiaomi blocks the stop screen. Allow “Display pop-up windows while running in background”.</string>
+    <string name="acc_auto">Autostart (Xiaomi)</string>
+    <string name="acc_auto_why">Without this, watching may not start again after a restart or update. Turn it on for Scam Guard in the list.</string>
 </resources>
